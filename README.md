@@ -1,13 +1,13 @@
 # Atlas200I DKA2 智能小车项目
 
-本目录是项目交付版本。小车由 Atlas200I DKA2、ESP32 IOT & Robot Board、四个 GMR 编码器 TT 马达和双舵机摄像头云台组成。Atlas 通过 USB 串口发送 14 字节控制帧，ESP32 负责 PWM 电机驱动和云台控制。
+小车由 Atlas200I DKA2、ESP32 IOT & Robot Board、四个 GMR 编码器 TT 马达和双舵机摄像头云台组成。Atlas 通过 USB 串口发送 14 字节控制帧，ESP32 负责 PWM 电机驱动和云台控制。
 
 ## 选择运行方式
 
 | 实现 | 目录 | 入口 | 适用场景 |
 | --- | --- | --- | --- |
 | 基础版 | `base/` | `main.py` | 不使用 ROS2，直接运行原始多进程控制链路 |
-| ROS2 版 | `ros2/` | `ros2_ws/.../full_stack.launch.py` | 课程要求 ROS2 节点、话题和服务时使用 |
+| ROS2 版 | `ros2/` | `ros2_ws/.../full_stack.launch.py` | 利用 ROS2 节点、话题和服务时使用 |
 
 两种方式使用相同的 ESP32 串口协议、模型权重和运动参数，但运行时目录彼此独立。一次只启动其中一种，避免两套程序同时占用 `/dev/ttyUSB0` 和摄像头。
 
